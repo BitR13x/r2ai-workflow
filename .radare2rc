@@ -1,0 +1,41 @@
+# ~/.radare2rc — auto-loaded by radare2 on startup
+
+# Show comments at right of disassembly
+e asm.cmt.right=true
+
+# Shows pseudocode in disassembly. Eg mov eax, str.ok = > eax = str.ok
+e asm.pseudo = true
+
+# Relocs
+e bin.cache=true
+
+# Display stack and register values on top of disasembly view (visual mode)
+e cmd.stack = true
+
+# Solarized theme
+eco solarized
+
+# Use UTF-8 to show cool arrows
+e scr.utf8 = true
+e asm.describe = true
+
+
+# Suppress r2pm prompt
+e scr.prompt.r2pm=false
+
+# HTTP timeout for AI calls
+e http.timeout=120
+
+# ── r2ai plugin: use Ollama by default ────────────────────────────────────────
+e r2ai.api=ollama
+e r2ai.model=qwen2.5-coder:7b
+e r2ai.baseurl=http://localhost:11434
+e r2ai.lang=C
+e r2ai.hlang=English
+
+# Load r2ai aliases
+. /home/kali/r2ai-workflow/r2ai_plugin.r2
+
+# Show binary summary banner on startup (after analysis) only if a real file is loaded
+# Uses the $r2banner alias defined in r2ai_plugin.r2
+$r2banner

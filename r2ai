@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# r2ai — wrapper script
+# Usage: r2ai [options] <binary>
+
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+
+exec python3 "$SCRIPT_DIR/r2ai.py" "$@"
